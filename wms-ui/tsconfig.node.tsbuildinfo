@@ -1,0 +1,1 @@
+{"root":["./vite.config.ts","./playwright.config.ts","./tests/wms.spec.ts"],"version":"5.9.3"}
