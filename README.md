@@ -1,4 +1,3 @@
-
 # ShuttleWMS — Backend API (`wms-api`)
 
 Django REST Framework API for the 5×5 Shuttle Warehouse Management System.
@@ -19,39 +18,61 @@ Django REST Framework API for the 5×5 Shuttle Warehouse Management System.
 - `GET /api/auditor/dashboard/`: Current occupancy summary, 7-day occupancy/free history, stored pallets, and movement ledger (`AUDITOR`, `ADMIN`).
 - `/api/users/` & `/api/users/{id}/reset-password/`: User creation, role assignment, access removal (`is_active`), password reset, and deletion (`ADMIN` only).
 
-## Local Setup (SQLite)
+## How to Run Locally (SQLite)
 
-```bash
+### Option A: Windows PowerShell
+
+```powershell
+# 1. Create and activate virtual environment (first time only)
 python -m venv .venv
-# Linux / macOS:
-source .venv/bin/activate
-# Windows PowerShell:
-# .\.venv\Scripts\Activate.ps1
-
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-```
 
-Set disposable demo credentials and database configuration in your shell (or an uncommitted `.env`):
+# 2. Configure SQLite, CORS, and disposable demo credentials (placeholders below)
+$env:SQLITE_PATH = ".\db.sqlite3"
+$env:DJANGO_ALLOWED_HOSTS = "127.0.0.1,localhost"
+$env:CORS_ALLOWED_ORIGINS = "http://127.0.0.1:5173,http://localhost:5173"
+$env:EVAL_ADMIN_USERNAME = "demo_admin"
+$env:EVAL_ADMIN_PASSWORD = "<disposable-admin-password>"
+$env:EVAL_AUDITOR_USERNAME = "demo_auditor"
+$env:EVAL_AUDITOR_PASSWORD = "<disposable-auditor-password>"
+$env:EVAL_TECHNICIAN_USERNAME = "demo_technician"
+$env:EVAL_TECHNICIAN_PASSWORD = "<disposable-technician-password>"
 
-```bash
-export SQLITE_PATH="./db.sqlite3"
-export DJANGO_ALLOWED_HOSTS="127.0.0.1,localhost"
-export CORS_ALLOWED_ORIGINS="http://127.0.0.1:5173,http://localhost:5173"
-export EVAL_ADMIN_USERNAME="demo_admin"
-export EVAL_ADMIN_PASSWORD="LocalAdminPass!2026"
-export EVAL_AUDITOR_USERNAME="demo_auditor"
-export EVAL_AUDITOR_PASSWORD="LocalAuditorPass!2026"
-export EVAL_TECHNICIAN_USERNAME="demo_technician"
-export EVAL_TECHNICIAN_PASSWORD="LocalTechPass!2026"
-```
-
-Run migrations, seed reproducible demo data, and start the API:
-
-```bash
+# 3. Apply migrations, seed demo accounts + 5x5 grid + 7-day history, and start API
 python manage.py migrate --noinput
 python manage.py seed_demo
 python manage.py runserver 127.0.0.1:8000 --noreload
 ```
+
+### Option B: Linux / macOS (bash)
+
+```bash
+# 1. Create and activate virtual environment (first time only)
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Configure SQLite, CORS, and disposable demo credentials (placeholders below)
+export SQLITE_PATH="./db.sqlite3"
+export DJANGO_ALLOWED_HOSTS="127.0.0.1,localhost"
+export CORS_ALLOWED_ORIGINS="http://127.0.0.1:5173,http://localhost:5173"
+export EVAL_ADMIN_USERNAME="demo_admin"
+export EVAL_ADMIN_PASSWORD="<disposable-admin-password>"
+export EVAL_AUDITOR_USERNAME="demo_auditor"
+export EVAL_AUDITOR_PASSWORD="<disposable-auditor-password>"
+export EVAL_TECHNICIAN_USERNAME="demo_technician"
+export EVAL_TECHNICIAN_PASSWORD="<disposable-technician-password>"
+
+# 3. Apply migrations, seed demo accounts + 5x5 grid + 7-day history, and start API
+python manage.py migrate --noinput
+python manage.py seed_demo
+python manage.py runserver 127.0.0.1:8000 --noreload
+```
+
+Verify the API is running by visiting `http://127.0.0.1:8000/health/` (returns `{"status": "ok"}`).
+
+Then start the React frontend in a separate terminal (see the `wms-ui` README), open `http://127.0.0.1:5173/login`, and sign in with `demo_admin`, `demo_auditor`, or `demo_technician` using the disposable passwords you supplied in `EVAL_*`.
 
 ## Idempotent Seeding (`seed_demo`)
 
