@@ -38,11 +38,11 @@ export SQLITE_PATH="./db.sqlite3"
 export DJANGO_ALLOWED_HOSTS="127.0.0.1,localhost"
 export CORS_ALLOWED_ORIGINS="http://127.0.0.1:5173,http://localhost:5173"
 export EVAL_ADMIN_USERNAME="demo_admin"
-export EVAL_ADMIN_PASSWORD="<disposable-admin-password>"
+export EVAL_ADMIN_PASSWORD="LocalAdminPass!2026"
 export EVAL_AUDITOR_USERNAME="demo_auditor"
-export EVAL_AUDITOR_PASSWORD="<disposable-auditor-password>"
+export EVAL_AUDITOR_PASSWORD="LocalAuditorPass!2026"
 export EVAL_TECHNICIAN_USERNAME="demo_technician"
-export EVAL_TECHNICIAN_PASSWORD="<disposable-technician-password>"
+export EVAL_TECHNICIAN_PASSWORD="LocalTechPass!2026"
 ```
 
 Run migrations, seed reproducible demo data, and start the API:
